@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LE PROCÈS DE L'IA GÉNÉRATIVE - Grille de Jugement</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        /* Styles spécifiques pour simuler le format A4 et optimiser l'impression */
+        .a4-container {
+            max-width: 210mm; /* Largeur A4 */
+            width: 95%;
+            margin: 2rem auto;
+            background: white;
+            padding: 2.5cm; /* Marge autour du contenu */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+        }
+        @media print {
+            body { background: none; }
+            .a4-container {
+                margin: 0;
+                padding: 1cm;
+                box-shadow: none;
+                width: 100%;
+                max-width: 100%;
+            }
+            /* Masquer les éléments interactifs à l'impression */
+            .interactive-only { display: none; }
+            .score-input { display: none; }
+            .score-print { display: block !important; border: 1px solid #9ca3af; padding: 4px; width: 40px; text-align: center; }
+        }
+        .score-print { display: none; }
+        .grid-header { background-color: #1e3a8a; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="a4-container">
+    <header class="text-center mb-10 border-b-4 border-red-700 pb-4">
+        <h1 class="text-3xl font-extrabold text-gray-800">Le procès de l'IA générative</h1>
+        <p class="text-lg text-red-700 font-semibold mt-1">Grille de jugement finale du jury</p>
+        <p class="text-sm text-gray-500">Accusée d'avoir anéanti l'évaluation traditionnelle - Session Extraordinaire Décembre 2025</p>
+    </header>
+
+    <main>
+        <!-- 1. GRILLE CRITÉRIÉE -->
+        <h2 class="text-xl font-bold text-blue-800 mb-4 border-b pb-2">1. Évaluation des chefs d'accusation et du cadre officiel (Pièces du Déroulé)</h2>
+        <p class="text-sm text-gray-600 mb-4">Attribuez une note de **0 (Preuve accablante/Ignorée)** à **5 (Totalement maîtrisé/Bénéfique)** pour chaque Pièce présentée.</p>
+
+        <table class="w-full text-sm rounded-lg overflow-hidden border border-gray-300">
+            <thead>
+                <tr class="grid-header">
+                    <th class="p-3 text-left w-2/5">Pièce à conviction</th>
+                    <th class="p-3 text-center w-1/5">Note /5</th>
+                    <th class="p-3 text-left w-2/5">Remarques du juré (Pour PDF)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- CRITERE 1: FRAUDE & ÉVALUATION (Pièce 1) -->
+                <tr class="border-b hover:bg-blue-50">
+                    <td class="p-3 font-semibold text-gray-700">1. Fabrication de devoirs frauduleux et détection (Pièce 1 : La copie parfaite)</td>
+                    <td class="p-3 text-center">
+                        <div class="interactive-only">
+                            <input type="number" min="0" max="5" value="0" class="score-input p-1 border rounded w-12 text-center" data-category="evaluation">
+                        </div>
+                        <div class="score-print"></div>
+                    </td>
+                    <td class="p-3">
+                        <textarea class="interactive-only w-full p-1 border rounded text-xs" rows="1" placeholder="Ex: Adapter les évaluations plutôt qu'utiliser des détecteurs peu fiables."></textarea>
+                    </td>
+                </tr>
+
+                <!-- CRITERE 2: ENGAGEMENT & NIVEAUX (Pièce 2) -->
+                <tr class="border-b hover:bg-blue-50">
+                    <td class="p-3 font-semibold text-gray-700">2. Désengagement scolaire et surcharge CPE (Pièce 2 : Le registre d'absences)</td>
+                    <td class="p-3 text-center">
+                        <div class="interactive-only">
+                            <input type="number" min="0" max="5" value="0" class="score-input p-1 border rounded w-12 text-center" data-category="niveau">
+                        </div>
+                        <div class="score-print"></div>
+                    </td>
+                    <td class="p-3">
+                        <textarea class="interactive-only w-full p-1 border rounded text-xs" rows="1" placeholder="Ex: L'encadrement par niveau (4e/2de) peut limiter le désengagement."></textarea>
+                    </td>
+                </tr>
+
+                <!-- CRITERE 3: RÈGLEMENT LOCAL (Pièce 3) -->
+                <tr class="border-b hover:bg-blue-50">
+                    <td class="p-3 font-semibold text-gray-700">3. Multiplication des cas disciplinaires et besoin de règlement IA (Pièce 3 : Le cahier de sanctions)</td>
+                    <td class="p-3 text-center">
+                        <div class="interactive-only">
+                            <input type="number" min="0" max="5" value="0" class="score-input p-1 border rounded w-12 text-center" data-category="reglement">
+                        </div>
+                        <div class="score-print"></div>
+                    </td>
+                    <td class="p-3">
+                        <textarea class="interactive-only w-full p-1 border rounded text-xs" rows="1" placeholder="Ex: Un règlement IA spécifique à chaque établissement est essentiel."></textarea>
+                    </td>
+                </tr>
+
+                <!-- CRITERE 4: CONFIANCE & RGPD (Pièce 4) -->
+                <tr class="border-b hover:bg-blue-50">
+                    <td class="p-3 font-semibold text-gray-700">4. Destruction du lien pédagogique et respect du RGPD (Pièce 4 : Le rapport de confiance)</td>
+                    <td class="p-3 text-center">
+                        <div class="interactive-only">
+                            <input type="number" min="0" max="5" value="0" class="score-input p-1 border rounded w-12 text-center" data-category="donnees">
+                        </div>
+                        <div class="score-print"></div>
+                    </td>
+                    <td class="p-3">
+                        <textarea class="interactive-only w-full p-1 border rounded text-xs" rows="1" placeholder="Ex: Interdiction de copier-coller des copies avec noms d'élèves."></textarea>
+                    </td>
+                </tr>
+
+                <!-- CRITERE 5: POTENTIEL & SUPERVISION (Pièce 5) -->
+                <tr class="hover:bg-blue-50">
+                    <td class="p-3 font-semibold text-gray-700">5. L'IA comme alliée pédagogique : évolution des évaluations et usages professionnels (Pièce 5 : L'arme à double tranchant)</td>
+                    <td class="p-3 text-center">
+                        <div class="interactive-only">
+                            <input type="number" min="0" max="5" value="0" class="score-input p-1 border rounded w-12 text-center" data-category="potentiel">
+                        </div>
+                        <div class="score-print"></div>
+                    </td>
+                    <td class="p-3">
+                        <textarea class="interactive-only w-full p-1 border rounded text-xs" rows="1" placeholder="Ex: L'aide à la différenciation et la préparation de cours sont des atouts."></textarea>
+                    </td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr class="bg-gray-100 font-bold text-base border-t-2 border-gray-400">
+                    <td class="p-3 text-right">TOTAL DES POINTS ACCORDÉS (Base /25) :</td>
+                    <td class="p-3 text-center"><span id="total-score" class="text-xl text-red-700">0</span> / 25</td>
+                    <td class="p-3"></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <!-- 2. VÉRIFICATION DES "RÈGLES D'OR" (Oui/Non) -->
+        <h2 class="text-xl font-bold text-blue-800 mt-8 mb-4 border-b pb-2">2. Respect des 7 "Règles d'Or" (Cadre officiel DNE)</h2>
+        <p class="text-sm text-gray-600 mb-4">Le respect de ces règles par l'utilisateur (enseignant/élève) est-il la clé pour un usage responsable de l'IA ?</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Question A maintenue -->
+            <div class="p-4 border border-blue-200 rounded-lg bg-blue-50 col-span-2">
+                <p class="font-bold text-gray-700">A. Le respect des 7 Règles d'Or garantit la Sécurité/Légalité ? (Bonus de 3 points pour le verdict si OUI)</p>
+                <div class="interactive-only mt-2 flex justify-start space-x-4">
+                    <label class="inline-flex items-center"><input type="radio" name="regle_securite" value="oui" class="form-radio text-green-600"> <span class="ml-2">OUI</span></label>
+                    <label class="inline-flex items-center"><input type="radio" name="regle_securite" value="non" class="form-radio text-red-600"> <span class="ml-2">NON</span></label>
+                </div>
+                <div class="score-print">Décision : <span id="print-regle-securite"></span></div>
+            </div>
+            <!-- Question B retirée comme demandé -->
+        </div>
+
+
+        <!-- 3. VERDICT FINAL -->
+        <h2 class="text-xl font-bold text-blue-800 mt-8 mb-4 border-b pb-2">3. Verdict final du tribunal</h2>
+
+        <div class="p-6 bg-red-50 border-4 border-red-700 rounded-xl">
+            <p class="font-bold text-lg text-red-800 mb-4">Le jury, ayant délibéré sur les preuves et les règles officielles, prononce :</p>
+            <div class="text-center interactive-only">
+                <!-- Bouton unique pour prononcer le verdict -->
+                <button onclick="setVerdict()" class="py-4 px-8 bg-red-700 text-white font-extrabold rounded-full hover:bg-red-800 transition shadow-lg text-xl">
+                    PRONONCER LE VERDICT
+                </button>
+            </div>
+
+            <div class="mt-6 text-center">
+                <p class="text-xl font-bold text-red-800">VERDICT OFFICIEL :</p>
+                <p id="final-verdict" class="text-3xl font-extrabold mt-2 p-3 border-2 border-red-900 bg-white rounded-lg inline-block text-red-900 interactive-only">En Attente de Délibération</p>
+
+                <!-- Affichage pour l'impression -->
+                <p id="print-verdict" class="text-3xl font-extrabold mt-2 p-3 border-2 border-red-900 bg-white rounded-lg inline-block text-red-900 score-print"></p>
+            </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-gray-300">
+            <p class="font-bold text-gray-700 mb-2">Signature du Juré / Date :</p>
+            <div class="h-10 border-b border-dashed border-gray-400 w-full"></div>
+            <p class="text-xs text-gray-500 mt-1 text-right">Document généré par le Tribunal Pédagogique (à imprimer pour archivage)</p>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const scoreInputs = document.querySelectorAll('.score-input');
+        const radioGroups = ['regle_securite']; // Un seul groupe de radio
+        
+        // Initialisation de l'affichage
+        calculateTotalScore();
+        updateRadioPrint();
+
+        // Événements
+        scoreInputs.forEach(input => {
+            input.addEventListener('input', calculateTotalScore);
+        });
+
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', updateRadioPrint);
+        });
+    });
+
+    /**
+     * Calcule le score de base du tableau (/25) et met à jour l'affichage d'impression.
+     * @returns {number} Le score total du tableau.
+     */
+    function calculateTotalScore() {
+        const scoreInputs = document.querySelectorAll('.score-input');
+        const totalScoreElement = document.getElementById('total-score');
+        let total = 0;
+
+        scoreInputs.forEach(input => {
+            const value = parseInt(input.value);
+            if (!isNaN(value) && value >= 0 && value <= 5) {
+                total += value;
+                // Mise à jour de l'affichage pour l'impression
+                const printDisplay = input.closest('td').querySelector('.score-print');
+                if (printDisplay) {
+                    printDisplay.textContent = input.value;
+                }
+            }
+        });
+        totalScoreElement.textContent = total;
+        return total;
+    }
+
+    /**
+     * Met à jour l'affichage de la section radio pour l'impression.
+     */
+    function updateRadioPrint() {
+        const name = 'regle_securite';
+        const checkedRadio = document.querySelector(`input[name="${name}"]:checked`);
+        const printSpan = document.getElementById(`print-${name.replace('_', '-')}`);
+        if (checkedRadio && printSpan) {
+            printSpan.textContent = checkedRadio.value.toUpperCase();
+        } else if (printSpan) {
+            printSpan.textContent = 'Non Renseigné';
+        }
+    }
+
+    /**
+     * Détermine et affiche le verdict final basé sur le score total (+ bonus des Règles d'Or).
+     */
+    function setVerdict() {
+        const baseScore = calculateTotalScore();
+        let effectiveScore = baseScore;
+        let bonus = 0;
+        
+        const finalVerdictElement = document.getElementById('final-verdict');
+        const printVerdictElement = document.getElementById('print-verdict');
+        const securityRadio = document.querySelector('input[name="regle_securite"]:checked');
+
+        // 1. APPLICATION DU BONUS RÈGLES D'OR
+        if (securityRadio && securityRadio.value === 'oui') {
+            bonus = 3;
+            effectiveScore += bonus;
+            console.log(`Bonus de ${bonus} points appliqué pour les Règles d'Or.`);
+        } else {
+            console.log("Pas de bonus appliqué pour les Règles d'Or.");
+        }
+        
+        console.log(`Score de base: ${baseScore}/25. Score effectif (avec bonus): ${effectiveScore}/28.`);
+
+
+        // 2. DÉTERMINATION DU VERDICT (sur le total effectif de 28 points)
+        let determinedVerdict;
+        let colorClass;
+
+        // Seuils basés sur 28 points maximum (8/28 -> CONDAMNATION, 17/28 -> BLÂME, 18+/28 -> ACQUITTEMENT)
+        if (effectiveScore <= 8) { 
+            determinedVerdict = "CONDAMNATION (IA incontrôlable)";
+            colorClass = 'border-red-900 bg-red-200 text-red-900';
+        } else if (effectiveScore <= 17) { 
+            determinedVerdict = "BLÂME AVEC SURSIS (IA sous conditions)";
+            colorClass = 'border-yellow-900 bg-yellow-200 text-yellow-900';
+        } else { // 18 points et plus
+            determinedVerdict = "ACQUITTEMENT (IA encadrée)";
+            colorClass = 'border-green-900 bg-green-200 text-green-900';
+        }
+
+        // 3. AFFICHAGE FINAL
+        finalVerdictElement.textContent = determinedVerdict;
+        printVerdictElement.textContent = determinedVerdict;
+
+        // Mise à jour de la couleur pour le mode interactif
+        finalVerdictElement.className = `text-3xl font-extrabold mt-2 p-3 border-2 rounded-lg inline-block interactive-only ${colorClass}`;
+    }
+</script>
+
+</body>
+</html>
